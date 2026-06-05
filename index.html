@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيان عاشوراء - موقع خاص بعاشوراء والإمام الحسين عليه السلام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 2;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #1a0000 0%, #2d0000 50%, #0a0a0a 100%);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.5);
+            border-bottom: 2px solid #8b0000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff3333;
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #ff3333;
+            background: rgba(139, 0, 0, 0.2);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230a0a0a" width="1200" height="600"/><path fill="%231a0000" d="M0 300 Q300 200 600 300 T1200 300 L1200 600 L0 600 Z"/><path fill="%232d0000" d="M0 400 Q400 300 800 400 T1200 400 L1200 600 L0 600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(139, 0, 0, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 56px;
+            color: #ff3333;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 51, 51, 0.4);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 24px;
+            color: #ffd700;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero .verse {
+            font-size: 22px;
+            color: #b0b0b0;
+            font-style: italic;
+            border-right: 3px solid #8b0000;
+            padding-right: 20px;
+            margin: 30px auto;
+            max-width: 700px;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .hero .verse-source {
+            color: #ff6666;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 36px;
+            color: #ff3333;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8b0000, transparent);
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid #2d0000;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #8b0000, #ff3333, #8b0000);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.3);
+            border-color: #8b0000;
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ff3333;
+        }
+
+        .card h3 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 24px;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #b0b0b0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .card .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #8b0000, #ff3333);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .card .btn:hover {
+            background: linear-gradient(135deg, #ff3333, #ff6666);
+            box-shadow: 0 5px 20px rgba(255, 51, 51, 0.4);
+        }
+
+        /* ===== TAFSIR SECTION ===== */
+        .tafsir-section {
+            background: linear-gradient(180deg, #0a0a0a, #1a0000, #0a0a0a);
+        }
+
+        .tafsir-box {
+            background: rgba(26, 0, 0, 0.5);
+            border: 1px solid #3d0000;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .tafsir-box .aya {
+            font-size: 28px;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 2.2;
+        }
+
+        .tafsir-box .tafsir-text {
+            font-size: 18px;
+            color: #d0d0d0;
+            text-align: justify;
+            line-height: 2.2;
+        }
+
+        .tafsir-box .source {
+            color: #ff6666;
+            font-size: 16px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #8b0000, #ff3333, #8b0000);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-right: 80px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: 21px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            background: #ff3333;
+            border-radius: 50%;
+            border: 3px solid #1a0000;
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+        }
+
+        .timeline-item .date {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 20px;
+            color: #ff3333;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item .content {
+            background: rgba(26, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            border-right: 3px solid #8b0000;
+        }
+
+        .timeline-item .content h4 {
+            color: #ffd700;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item .content p {
+            color: #c0c0c0;
+            font-size: 16px;
+        }
+
+        /* ===== DOA SECTION ===== */
+        .doa-section {
+            background: linear-gradient(180deg, #0a0a0a, #0d1a00, #0a0a0a);
+        }
+
+        .doa-card {
+            background: linear-gradient(145deg, #0d1a00, #0a0a0a);
+            border: 1px solid #1a3d00;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .doa-card:hover {
+            border-color: #4d9900;
+            box-shadow: 0 10px 30px rgba(77, 153, 0, 0.2);
+        }
+
+        .doa-card h3 {
+            font-family: 'Reem Kufi', sans-serif;
+            color: #66cc00;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .doa-card .doa-text {
+            font-size: 22px;
+            color: #e0e0e0;
+            line-height: 2.5;
+            margin-bottom: 15px;
+        }
+
+        .doa-card .doa-meaning {
+            font-size: 16px;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(180deg, #0a0a0a, #1a0000);
+            padding: 50px 20px 30px;
+            text-align: center;
+            border-top: 2px solid #8b0000;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 28px;
+            color: #ff3333;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            color: #808080;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-verse {
+            color: #b0b0b0;
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #2d0000;
+            border-radius: 10px;
+            background: rgba(26, 0, 0, 0.3);
+        }
+
+        .copyright {
+            color: #606060;
+            font-size: 14px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2d0000;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8b0000, #ff3333);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 51, 51, 0.5);
+        }
+
+        .scroll-top svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .timeline::before {
+                right: 15px;
+            }
+
+            .timeline-item {
+                padding-right: 50px;
+            }
+
+            .timeline-item::before {
+                right: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">بيان <span>عاشوراء</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#tafsir">التفاسير</a></li>
+                    <li><a href="#events">أحداث كربلاء</a></li>
+                    <li><a href="#doa">الأدعية</a></li>
+                    <li><a href="#lessons">الدروس</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>بيان عاشوراء</h1>
+            <p class="subtitle">موقع خاص بذكرى استشهاد الإمام الحسين عليه السلام</p>
+            <div class="verse">
+                "إِنَّمَا يُرِيدُ اللَّهُ لِيُذْهِبَ عَنكُمُ الرِّجْسَ أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيرًا"
+                <p class="verse-source">سورة الأحزاب - الآية 33</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section id="features">
+        <h2 class="section-title">محتوى الموقع</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <h3>التفاسير القرآنية</h3>
+                <p>تفاسير الآيات المتعلقة بأهل البيت عليهم السلام وواقعة الطف، مع شرح مفصل لمعانيها ودلالاتها.</p>
+                <a href="#tafsir" class="btn">اقرأ التفاسير</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚔️</div>
+                <h3>أحداث كربلاء</h3>
+                <p>سرد تفصيلي لأحداث واقعة الطف منذ خروج الإمام الحسين عليه السلام حتى استشهاده.</p>
+                <a href="#events" class="btn">اقرأ الأحداث</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤲</div>
+                <h3>الأدعية والزيارات</h3>
+                <p>مجموعة من الأدعية والزيارات الخاصة بالإمام الحسين عليه السلام في أيام عاشوراء.</p>
+                <a href="#doa" class="btn">اقرأ الأدعية</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">💡</div>
+                <h3>الدروس والعبر</h3>
+                <p>دروس مستفادة من واقعة كربلاء وعبر يمكن الاستفادة منها في حياتنا اليومية.</p>
+                <a href="#lessons" class="btn">اقرأ الدروس</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎤</div>
+                <h3>الخطب والمحاضرات</h3>
+                <p>نصوص خطب الإمام الحسين عليه السلام ومحاضرات علماء أهل البيت عليهم السلام.</p>
+                <a href="#" class="btn">اقرأ الخطب</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>المراجع والمصادر</h3>
+                <p>قائمة بالكتب والمراجع الموثوقة التي تناولت واقعة كربلاء وعاشوراء.</p>
+                <a href="#" class="btn">اقرأ المراجع</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAFSIR SECTION -->
+    <section class="tafsir-section" id="tafsir">
+        <h2 class="section-title">التفاسير القرآنية المتعلقة بعاشوراء</h2>
+
+        <div class="tafsir-box">
+            <p class="aya">
+                ﴿وَمَن يَقتُل مُؤمِنًا مُتَعَمِّدًا فَجَزاؤُهُ جَهَنَّمُ خالِدًا فيها وَغَضِبَ اللَّهُ عَلَيهِ وَلَعَنَهُ وَأَعَدَّ لَهُ عَذابًا عَظيمًا﴾
+            </p>
+            <p class="tafsir-text">
+                في تفسير هذه الآية، يذكر العلماء أنها نزلت في حق قاتلي الإمام الحسين عليه السلام. الإمام الباقر عليه السلام قال: "من قتل الحسين بن علي فله النار". والآية تبين عظمة جريمة قتل المؤمن المتعمد، وقد استشهد الإمام الحسين عليه السلام وهو إمام معصوم ومؤمن بالله تعالى.
+            </p>
+            <p class="source">المصدر: تفسير نور الثقلين - المجلسي</p>
+        </div>
+
+        <div class="tafsir-box">
+            <p class="aya">
+                ﴿إِنَّما يُريدُ اللَّهُ لِيُذهِبَ عَنكُمُ الرِّجسَ أَهلَ البَيتِ وَيُطَهِّرَكُم تَطهيرًا﴾
+            </p>
+            <p class="tafsir-text">
+                هذه الآية الكريمة نزلت في حق أهل البيت عليهم السلام، ومنهم الإمام الحسين عليه السلام. الإمام الصادق عليه السلام قال: "نحن أهل البيت الذين طهرنا الله تطهيراً". وهذه الطهارة تشمل الطهارة من الذنوب والمعاصي، وهي من أدلة العصمة. وقد استشهد الإمام الحسين عليه السلام وهو طاهر معصوم.
+            </p>
+            <p class="source">المصدر: تفسير البرهان - البحراني</p>
+        </div>
+
+        <div class="tafsir-box">
+            <p class="aya">
+                ﴿وَلا تَحسَبَنَّ الَّذينَ قُتِلوا في سَبيلِ اللَّهِ أَمواتًا ۚ بَل أَحياءٌ عِندَ رَبِّهِم يُرزَقونَ﴾
+            </p>
+            <p class="tafsir-text">
+                هذه الآية تتنزل على شهداء كربلاء بأجمعها. الإمام الصادق عليه السلام قال: "شهداء كربلاء أحياء عند ربهم يرزقون". وهم يُرزقون برؤية الله تعالى ورضوانه، وهم في أعلى درجات الجنة. وقد استشهد مع الإمام الحسين عليه السلام سبعون من أصحابه، وهم جميعاً في هذه المنزلة العظيمة.
+            </p>
+            <p class="source">المصدر: تفسير نور الثقلين</p>
+        </div>
+
+        <div class="tafsir-box">
+            <p class="aya">
+                ﴿ثُمَّ أَورَثنَا الكِتابَ الَّذينَ اصطَفَينا مِن عِبادِنا﴾
+            </p>
+            <p class="tafsir-text">
+                في تفسير هذه الآية، يذكر العلماء أن "الذين اصطفينا" هم أهل البيت عليهم السلام، ومنهم الإمام الحسين عليه السلام. الإمام الباقر عليه السلام قال: "نحن الذين اصطفى الله لنا هذا الكتاب". والإمام الحسين عليه السلام هو من أولئك الذين ورثوا الكتاب، أي العلم به وتفسيره.
+            </p>
+            <p class="source">المصدر: تفسير مجمع البيان - الطبرسي</p>
+        </div>
+
+        <div class="tafsir-box">
+            <p class="aya">
+                ﴿يَومَ نَدعو كُلَّ أُناسٍ بِإِمامِهِم﴾
+            </p>
+            <p class="tafsir-text">
+                في تفسير هذه الآية، يذكر العلماء أن الإمام الحسين عليه السلام هو إمام أهل زمانه، وسيدعى الناس يوم القيامة بإمامهم. الإمام الصادق عليه السلام قال: "الإمام هو الذي يُدعى به يوم القيامة". والإمام الحسين عليه السلام إمام هدى ونور، ومن اتبعه فقد هدى إلى صراط مستقيم.
+            </p>
+            <p class="source">المصدر: تفسير البرهان - البحراني</p>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="events">
+        <h2 class="section-title">أحداث واقعة كربلاء</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="date">60 هـ - رجب</div>
+                <div class="content">
+                    <h4>خروج الإمام الحسين عليه السلام من المدينة</h4>
+                    <p>خرج الإمام الحسين عليه السلام من المدينة المنورة متوجهاً إلى مكة المكرمة بعد رفضه البيعة ليزيد بن معاوية. وكان في رحلته أهل بيته وأصحابه.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">60 هـ - شعبان وشهر رمضان</div>
+                <div class="content">
+                    <h4>الإقامة في مكة المكرمة</h4>
+                    <p>أقام الإمام الحسين عليه السلام في مكة المكرمة قرابة أربعة أشهر، وكان يتلقى الرسائل من أهل الكوفة يدعونه للقدوم إليهم.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">60 هـ - ذو الحجة</div>
+                <div class="content">
+                    <h4>الخروج من مكة والتوجه إلى العراق</h4>
+                    <p>خرج الإمام الحسين عليه السلام من مكة في يوم التروية متوجهاً إلى العراق، وكان معه أهل بيته وأصحابه، وعددهم نحو اثنين وسبعين رجلاً.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">60 هـ - محرم</div>
+                <div class="content">
+                    <h4>وصول كربلاء</h4>
+                    <p>وصل الإمام الحسين عليه السلام إلى كربلاء في يوم الثاني من محرم، ونزل بأصحابه في تلك الأرض. وكان معه نساؤه وأطفاله.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">61 هـ - 7 محرم</div>
+                <div class="content">
+                    <h4>منع الماء</h4>
+                    <p>أمر عمر بن سعد بمنع الماء عن الإمام الحسين عليه السلام وأصحابه، فحُرم الماء ثلاثة أيام، وكان الجو حاراً جداً.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">61 هـ - 9 محرم</div>
+                <div class="content">
+                    <h4>ليلة العاشر</h4>
+                    <p>كانت ليلة مليئة بالدعاء والابتهال. جمع الإمام الحسين عليه السلام أصحابه وخطب فيهم خطبة مؤثرة، وأخبرهم بما سيحدث في اليوم التالي.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">61 هـ - 10 محرم (عاشوراء)</div>
+                <div class="content">
+                    <h4>يوم عاشوراء</h4>
+                    <p>بدأ القتال من طلوع الشمس. استشهد أصحاب الإمام الحسين عليه السلام واحداً تلو الآخر، ثم استشهد أهل بيته، وآخر من استشهد هو الإمام الحسين عليه السلام عصراً.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="date">61 هـ - 11-13 محرم</div>
+                <div class="content">
+                    <h4>أسر أهل البيت ورحلة الشام</div>
+                    <p>أسر أهل البيت عليهم السلام ونُقلوا إلى الكوفة ثم إلى الشام (دمشق) حيث أُحضروا إلى يزيد بن معاوية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOA SECTION -->
+    <section class="doa-section" id="doa">
+        <h2 class="section-title">الأدعية والزيارات</h2>
+
+        <div class="doa-card">
+            <h3>زيارة عاشوراء</h3>
+            <p class="doa-text">
+                السَّلامُ عَلَيكَ يَا أَبَا عَبدِ اللَّهِ، السَّلامُ عَلَيكَ يَا بْنَ رَسُولِ اللَّهِ، السَّلامُ عَلَيكَ يَا بْنَ أَمِيرِ المُؤمِنينَ وَابْنَ سَيِّدِ الوَصِيِّينَ، السَّلامُ عَلَيكَ يَا بْنَ فَاطِمَةَ سَيِّدَةِ نِساءِ العالَمينَ، السَّلامُ عَلَيكَ يَا ثارَ اللَّهِ وَابْنَ ثارِهِ وَالوِترَ المُوتَرَ...
+            </p>
+            <p class="doa-meaning">زيارة الإمام الحسين عليه السلام في يوم عاشوراء، وهي من أهم الزيارات المستحبة في هذا اليوم.</p>
+        </div>
+
+        <div class="doa-card">
+            <h3>دعاء يوم عاشوراء</h3>
+            <p class="doa-text">
+                اللَّهُمَّ اجْعَلْ مُصِيبَتِي فِي مُصِيبَةِ الحُسَيْنِ عَلَيْهِ السَّلامُ فَوْزاً عِنْدَكَ يَوْمَ أَقْرَضَكَ، وَاجْعَلْ حَزَنِي فِي حُزْنِهِ حُزْناً يَخْتَصِمُ عِنْدَكَ فَتَخْتَصِمُ لِي...
+            </p>
+            <p class="doa-meaning">دعاء مستحب في يوم عاشوراء، يطلب فيه المؤمن من الله تعالى أن يجعل مصيبته في مصيبة الإمام الحسين عليه السلام فوزاً عنده.</p>
+        </div>
+
+        <div class="doa-card">
+            <h3>دعاء الندبة</h3>
+            <p class="doa-text">
+                اللَّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ مُحَمَّدٍ وَعَلِيٍّ وَفَاطِمَةَ وَالحَسَنِ وَالحُسَيْنِ وَعَلِيٍّ وَمُحَمَّدٍ وَجَعْفَرٍ وَمُوسَى وَعَلِيٍّ وَمُحَمَّدٍ وَعَلِيٍّ وَالحَسَنِ وَالحُجَّةِ...
+            </p>
+            <p class="doa-meaning">دعاء الندبة من الأدعية المستحبة في أيام عاشوراء، وفيها ذكر فضائل أهل البيت عليهم السلام والتأسي على مصيبة الإمام الحسين عليه السلام.</p>
+        </div>
+
+        <div class="doa-card">
+            <h3>زيارة الإمام الحسين عليه السلام</h3>
+            <p class="doa-text">
+                أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكَاةَ وَأَمَرْتَ بِالمَعْرُوفِ وَنَهَيْتَ عَنِ المُنْكَرِ وَعَبَدْتَ اللَّهَ مُخْلِصاً حَتَّى أَتَاكَ اليَقِينُ...
+            </p>
+            <p class="doa-meaning">من زيارة الإمام الحسين عليه السلام المستحبة، تشتمل على شهادة بإقامة الصلاة وإيتاء الزكاة والأمر بالمعروف والنهي عن المنكر.</p>
+        </div>
+    </section>
+
+    <!-- LESSONS SECTION -->
+    <section id="lessons">
+        <h2 class="section-title">الدروس والعبر من كربلاء</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🌟</div>
+                <h3>الثبات على الحق</h3>
+                <p>ثبت الإمام الحسين عليه السلام على الحق رغم قلة عدده وكثرة أعدائه، ولم يتنازل عن مبادئه رغم التهديد والوعيد. درس عظيم في الثبات على المبدأ.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💪</div>
+                <h3>الشجاعة والإقدام</h3>
+                <p>أظهر الإمام الحسين عليه السلام وأصحابه شجاعة نادرة في مواجهة جيوش الظلم، ولم يهنوا ولم يضعفوا رغم الجوع والعطش.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">❤️</div>
+                <h3>التضحية والفداء</h3>
+                <p>ضحى الإمام الحسين عليه السلام بنفسه وأهل بيته وأصحابه في سبيل الله، وقدم أعظم تضحية في تاريخ الإسلام.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>الوفاء للأصدقاء</h3>
+                <p>أظهر أصحاب الإمام الحسين عليه السلام أعلى درجات الوفاء، فلم يتخلوا عنه رغم معرفتهم بالمصير المحتوم.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📿</div>
+                <h3>الصبر على البلاء</h3>
+                <p>صبر أهل البيت عليهم السلام على المصائب العظيمة، وكان صبرهم مثالاً يُحتذى في مواجهة الأزمات.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <h3>العدل والإنصاف</h3>
+                <p>دعا الإمام الحسين عليه السلام إلى العدل والإنصاف، ورفض الظلم والجور، وقال كلمته المشهورة: "هيهات منا الذلة".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">بيان عاشوراء</div>
+            <p class="footer-text">موقع خاص بذكرى استشهاد الإمام الحسين عليه السلام</p>
+            <div class="footer-verse">
+                "إِنَّ الحُسَيْنَ مِصْباحُ الهُدى وَسَفِينَةُ النَّجاةِ"
+                <br><span style="color: #ff6666;">- رسول الله صلى الله عليه وآله وسلم -</span>
+            </div>
+            <p class="copyright">© 2026 بيان عاشوراء - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h16z"/></svg>
+    </div>
+
+    <script>
+        // Scroll to top button
+        const scrollTop = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+  </html>
